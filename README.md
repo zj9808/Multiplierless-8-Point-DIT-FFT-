@@ -1,6 +1,6 @@
 ﻿# 8-Point FFT in Verilog
 
-This pipelined radix-2 decimation-in-time (DIT) FFT includes an FPGA board interface with push buttons, switches, and a four-bit LED display.
+This pipelined radix-2 decimation-in-time (DIT) FFT has been implemented on a PYNQ-Z2 FPGA board. The board's push buttons, switches, and four LEDs control and display the results.
 
 - **Input** — Eight complex samples with signed 8-bit real and imaginary components.
 - **Output** — Eight complex frequency bins with signed 12-bit components, covering the full input range without overflow.
@@ -11,20 +11,9 @@ This pipelined radix-2 decimation-in-time (DIT) FFT includes an FPGA board inter
 
 ### System block diagram
 
-```mermaid
-flowchart TB
-    D["data_buffer<br/>8 complex samples"] --> I["register_8 × 16"]
-    I --> F["array<br/>3-stage FFT pipeline"]
-    F --> O["register_12 × 16"]
-    O --> V["display<br/>Select address or value"]
-    S["switch → SWITCH"] -->|bit_select| V
-    S -.->|reset| R["Datapath and button controls"]
-    M["buttom0 → STATE"] -->|state| V
-    B["buttom1–3 → BUTTOMS"] -->|address| V
-    V --> L["register_4 → LED_display"]
-```
+![Block diagram of the 8-point FFT on the PYNQ-Z2, showing the three-stage FFT core, interface registers, and board controls](docs/architecture.svg)
 
-The eight complex samples travel over 16 parallel buses, one per real or imaginary component. All sequential modules share `clk`, omitted from the diagram for clarity. The FFT runs continuously. The buttons control only the display.
+The eight complex samples travel over 16 parallel buses, one per real or imaginary component. All sequential modules share `clk`, which the diagram omits for clarity. The FFT runs continuously. The buttons control only the display.
 
 The core's three-cycle latency counts the PE output registers in each stage. The input, output, and display registers in `main` add further delay before a result reaches the LEDs.
 
@@ -58,8 +47,13 @@ Each PE computes `A + W·C` and `A − W·C` for complex inputs A and C and a tw
 | `sim/test_array.v` | FFT core testbench |
 | `sim/test_main.v` | System testbench covering the buttons, switches, and LEDs |
 | `sim/rtl.f` | RTL file list for compilation |
+| `docs/architecture.svg` | System block diagram |
 
-## Board controls
+## FPGA implementation
+
+The design runs on the PYNQ-Z2 (AMD Zynq-7020) entirely in the programmable logic, with `main` as the top-level module. It uses two slide switches, four push buttons, and four LEDs.
+
+### Board controls
 
 | Input | Function |
 |---|---|

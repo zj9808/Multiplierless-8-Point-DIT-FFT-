@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">8-point FFT architecture on the PYNQ-Z2</title>
+<desc id="d">Samples flow from data_buffer through input registers, three stages of four processing elements, and output registers to the display module, which drives four LEDs. Switches and buttons control reset and the display.</desc>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5L8,4L0,7.5z" fill="#475569"/></marker></defs>
+<style>
+text{font:15px "Segoe UI",Helvetica,Arial,sans-serif;fill:#1e293b}
+.m{text-anchor:middle}.b{font-weight:600}.s{font-size:14px}.g{fill:#475569}
+.h{font-size:19px;font-weight:600}.h2{font-size:16px;font-weight:600;fill:#475569}
+.board{fill:#fff;stroke:#94a3b8;stroke-width:1.5}.pl{fill:#f8fafc;stroke:#94a3b8;stroke-dasharray:6 4}
+.core{fill:#eff6ff;stroke:#60a5fa}.pe{fill:#dbeafe;stroke:#2563eb}
+.reg{fill:#fff;stroke:#475569}.ctl{fill:#fef3c7;stroke:#b45309}.io{fill:#dcfce7;stroke:#15803d}
+.w,.bus,.rst{fill:none;stroke:#475569;stroke-width:1.3}.bus{stroke-width:3}.rst{stroke-dasharray:5 4}
+</style>
+<rect x="8" y="8" width="1184" height="744" rx="14" class="board"/>
+<text x="32" y="44" class="h">PYNQ-Z2 board</text>
+<rect x="140" y="58" width="930" height="668" rx="10" class="pl"/>
+<text x="156" y="82" class="h2">Zynq-7020 programmable logic: main</text>
+<rect x="396" y="96" width="548" height="352" rx="8" class="core"/>
+<text x="406" y="116" class="b">array</text>
+<rect x="160" y="146" width="102" height="272" rx="6" class="reg"/>
+<text x="211" y="268" class="m b">data_buffer</text>
+<text x="211" y="287" class="m ">8 complex</text>
+<text x="211" y="306" class="m ">samples</text>
+<rect x="292" y="146" width="70" height="272" rx="6" class="reg"/>
+<text x="327" y="277.5" class="m b s">register_8</text>
+<text x="327" y="296.5" class="m ">× 16</text>
+<rect x="976" y="146" width="74" height="272" rx="6" class="reg"/>
+<text x="1013" y="277.5" class="m b s">register_12</text>
+<text x="1013" y="296.5" class="m ">× 16</text>
+<polyline points="262,282 292,282" class="bus" marker-end="url(#a)"/>
+<text x="495.0" y="130" class="m b">Stage 1</text>
+<rect x="450" y="146" width="90" height="56" rx="6" class="pe"/>
+<text x="495" y="169.5" class="m b">p0</text>
+<text x="495" y="188.5" class="m s">W = 1</text>
+<rect x="450" y="218" width="90" height="56" rx="6" class="pe"/>
+<text x="495" y="241.5" class="m b">p1</text>
+<text x="495" y="260.5" class="m s">W = 1</text>
+<rect x="450" y="290" width="90" height="56" rx="6" class="pe"/>
+<text x="495" y="313.5" class="m b">p2</text>
+<text x="495" y="332.5" class="m s">W = 1</text>
+<rect x="450" y="362" width="90" height="56" rx="6" class="pe"/>
+<text x="495" y="385.5" class="m b">p3</text>
+<text x="495" y="404.5" class="m s">W = 1</text>
+<text x="670.0" y="130" class="m b">Stage 2</text>
+<rect x="625" y="146" width="90" height="56" rx="6" class="pe"/>
+<text x="670" y="169.5" class="m b">p4</text>
+<text x="670" y="188.5" class="m s">W = 1</text>
+<rect x="625" y="218" width="90" height="56" rx="6" class="pe"/>
+<text x="670" y="241.5" class="m b">p5</text>
+<text x="670" y="260.5" class="m s">W = −j</text>
+<rect x="625" y="290" width="90" height="56" rx="6" class="pe"/>
+<text x="670" y="313.5" class="m b">p6</text>
+<text x="670" y="332.5" class="m s">W = 1</text>
+<rect x="625" y="362" width="90" height="56" rx="6" class="pe"/>
+<text x="670" y="385.5" class="m b">p7</text>
+<text x="670" y="404.5" class="m s">W = −j</text>
+<text x="845.0" y="130" class="m b">Stage 3</text>
+<rect x="800" y="146" width="90" height="56" rx="6" class="pe"/>
+<text x="845" y="169.5" class="m b">p8</text>
+<text x="845" y="188.5" class="m s">W = 1</text>
+<rect x="800" y="218" width="90" height="56" rx="6" class="pe"/>
+<text x="845" y="241.5" class="m b">p9</text>
+<text x="845" y="260.5" class="m s">W = −j</text>
+<rect x="800" y="290" width="90" height="56" rx="6" class="pe"/>
+<text x="845" y="313.5" class="m b">p10</text>
+<text x="845" y="332.5" class="m s">(1−j)/√2</text>
+<rect x="800" y="362" width="90" height="56" rx="6" class="pe"/>
+<text x="845" y="385.5" class="m b">p11</text>
+<text x="845" y="404.5" class="m s">(−1−j)/√2</text>
+<polyline points="362,162 450,162" class="w" marker-end="url(#a)"/>
+<text x="422" y="158" class="m s">x[0]</text>
+<polyline points="362,186 450,186" class="w" marker-end="url(#a)"/>
+<text x="422" y="182" class="m s">x[4]</text>
+<polyline points="362,234 450,234" class="w" marker-end="url(#a)"/>
+<text x="422" y="230" class="m s">x[2]</text>
+<polyline points="362,258 450,258" class="w" marker-end="url(#a)"/>
+<text x="422" y="254" class="m s">x[6]</text>
+<polyline points="362,306 450,306" class="w" marker-end="url(#a)"/>
+<text x="422" y="302" class="m s">x[1]</text>
+<polyline points="362,330 450,330" class="w" marker-end="url(#a)"/>
+<text x="422" y="326" class="m s">x[5]</text>
+<polyline points="362,378 450,378" class="w" marker-end="url(#a)"/>
+<text x="422" y="374" class="m s">x[3]</text>
+<polyline points="362,402 450,402" class="w" marker-end="url(#a)"/>
+<text x="422" y="398" class="m s">x[7]</text>
+<polyline points="890,162 976,162" class="w" marker-end="url(#a)"/>
+<text x="917" y="158" class="m s">X[0]</text>
+<polyline points="890,186 976,186" class="w" marker-end="url(#a)"/>
+<text x="917" y="182" class="m s">X[4]</text>
+<polyline points="890,234 976,234" class="w" marker-end="url(#a)"/>
+<text x="917" y="230" class="m s">X[2]</text>
+<polyline points="890,258 976,258" class="w" marker-end="url(#a)"/>
+<text x="917" y="254" class="m s">X[6]</text>
+<polyline points="890,306 976,306" class="w" marker-end="url(#a)"/>
+<text x="917" y="302" class="m s">X[1]</text>
+<polyline points="890,330 976,330" class="w" marker-end="url(#a)"/>
+<text x="917" y="326" class="m s">X[5]</text>
+<polyline points="890,378 976,378" class="w" marker-end="url(#a)"/>
+<text x="917" y="374" class="m s">X[3]</text>
+<polyline points="890,402 976,402" class="w" marker-end="url(#a)"/>
+<text x="917" y="398" class="m s">X[7]</text>
+<polyline points="540,162 564,162 611,162 625,162" class="w" marker-end="url(#a)"/>
+<text x="553" y="158" class="m s">A0</text>
+<polyline points="540,186 564,186 611,234 625,234" class="w" marker-end="url(#a)"/>
+<text x="553" y="182" class="m s">A1</text>
+<polyline points="540,234 564,234 611,186 625,186" class="w" marker-end="url(#a)"/>
+<text x="553" y="230" class="m s">A2</text>
+<polyline points="540,258 564,258 611,258 625,258" class="w" marker-end="url(#a)"/>
+<text x="553" y="254" class="m s">A3</text>
+<polyline points="540,306 564,306 611,306 625,306" class="w" marker-end="url(#a)"/>
+<text x="553" y="302" class="m s">A4</text>
+<polyline points="540,330 564,330 611,378 625,378" class="w" marker-end="url(#a)"/>
+<text x="553" y="326" class="m s">A5</text>
+<polyline points="540,378 564,378 611,330 625,330" class="w" marker-end="url(#a)"/>
+<text x="553" y="374" class="m s">A6</text>
+<polyline points="540,402 564,402 611,402 625,402" class="w" marker-end="url(#a)"/>
+<text x="553" y="398" class="m s">A7</text>
+<polyline points="715,162 739,162 786,162 800,162" class="w" marker-end="url(#a)"/>
+<text x="728" y="158" class="m s">B0</text>
+<polyline points="715,234 739,234 786,306 800,306" class="w" marker-end="url(#a)"/>
+<text x="728" y="230" class="m s">B1</text>
+<polyline points="715,186 739,186 786,234 800,234" class="w" marker-end="url(#a)"/>
+<text x="728" y="182" class="m s">B2</text>
+<polyline points="715,258 739,258 786,378 800,378" class="w" marker-end="url(#a)"/>
+<text x="728" y="254" class="m s">B3</text>
+<polyline points="715,306 739,306 786,186 800,186" class="w" marker-end="url(#a)"/>
+<text x="728" y="302" class="m s">B4</text>
+<polyline points="715,378 739,378 786,330 800,330" class="w" marker-end="url(#a)"/>
+<text x="728" y="374" class="m s">B5</text>
+<polyline points="715,330 739,330 786,258 800,258" class="w" marker-end="url(#a)"/>
+<text x="728" y="326" class="m s">B6</text>
+<polyline points="715,402 739,402 786,402 800,402" class="w" marker-end="url(#a)"/>
+<text x="728" y="398" class="m s">B7</text>
+<text x="422" y="438" class="m s g">8-bit</text>
+<text x="582" y="438" class="m s g">9-bit</text>
+<text x="757" y="438" class="m s g">10-bit</text>
+<text x="917" y="438" class="m s g">12-bit</text>
+<rect x="28" y="490" width="98" height="44" rx="6" class="io"/>
+<text x="77" y="517" class="m b s">switch[1:0]</text>
+<rect x="200" y="490" width="110" height="44" rx="6" class="ctl"/>
+<text x="255" y="517" class="m b">SWITCH</text>
+<polyline points="126,512 200,512" class="w" marker-end="url(#a)"/>
+<polyline points="310,512 700,512" class="w" marker-end="url(#a)"/>
+<text x="505" y="505" class="m">bit_select[1:0]</text>
+<rect x="28" y="566" width="98" height="44" rx="6" class="io"/>
+<text x="77" y="593" class="m b s">buttom0</text>
+<rect x="200" y="566" width="110" height="44" rx="6" class="ctl"/>
+<text x="255" y="593" class="m b">STATE</text>
+<polyline points="126,588 200,588" class="w" marker-end="url(#a)"/>
+<polyline points="310,588 700,588" class="w" marker-end="url(#a)"/>
+<text x="505" y="581" class="m">state</text>
+<rect x="28" y="642" width="98" height="44" rx="6" class="io"/>
+<text x="77" y="669" class="m b s">buttom1–3</text>
+<rect x="200" y="642" width="110" height="44" rx="6" class="ctl"/>
+<text x="255" y="669" class="m b">BUTTOMS</text>
+<polyline points="126,664 200,664" class="w" marker-end="url(#a)"/>
+<polyline points="310,664 700,664" class="w" marker-end="url(#a)"/>
+<text x="505" y="657" class="m">address[3:0]</text>
+<rect x="700" y="490" width="160" height="196" rx="6" class="reg"/>
+<text x="780" y="574" class="m b">display</text>
+<text x="780" y="593" class="m ">address or</text>
+<text x="780" y="612" class="m ">4 bits of value</text>
+<rect x="894" y="566" width="82" height="44" rx="6" class="reg"/>
+<text x="935" y="593" class="m b s">register_4</text>
+<rect x="1084" y="566" width="88" height="44" rx="6" class="io"/>
+<text x="1128" y="593" class="m b s">LEDs [3:0]</text>
+<polyline points="860,588 894,588" class="w" marker-end="url(#a)"/>
+<polyline points="976,588 1084,588" class="w" marker-end="url(#a)"/>
+<polyline points="1013,418 1013,468 780,468 780,490" class="bus" marker-end="url(#a)"/>
+<text x="896" y="486" class="m s g">16 × 12-bit</text>
+<polyline points="255,490 255,468 300,468" class="rst" marker-end="url(#a)"/>
+<text x="308" y="473" class="s">reset to all other sequential modules</text>
+<text x="156" y="712" class="s g">clk drives every sequential module (not drawn). Bit widths are per real or imaginary component.</text>
+</svg>
