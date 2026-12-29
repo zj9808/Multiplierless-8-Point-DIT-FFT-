@@ -1,0 +1,17 @@
+# iverilog
+*.vvp
+*.vcd
+
+# ModelSim
+work/
+transcript
+vsim.wlf
+*.mpf
+*.cr.mti
+
+# Quartus
+db/
+incremental_db/
+output_files/
+simulation/
+*.qws
